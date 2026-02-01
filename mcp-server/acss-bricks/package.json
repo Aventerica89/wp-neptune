@@ -1,0 +1,36 @@
+{
+  "name": "@wp-neptune/acss-bricks-mcp",
+  "version": "0.1.0",
+  "description": "MCP server providing AutomaticCSS and Bricks Builder knowledge for CSS generation",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "scrape": "node dist/scrapers/acss-scraper.js",
+    "setup-db": "node dist/scripts/setup-database.js",
+    "seed-db": "node dist/scripts/seed-database.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.5.0",
+    "@libsql/client": "^0.5.0",
+    "cheerio": "^1.0.0-rc.12",
+    "playwright": "^1.42.0",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.25",
+    "typescript": "^5.4.2"
+  },
+  "keywords": [
+    "mcp",
+    "automaticss",
+    "bricks-builder",
+    "css",
+    "tokens"
+  ],
+  "author": "Aventerica89",
+  "license": "MIT"
+}
