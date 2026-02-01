@@ -1,0 +1,7 @@
+{
+  "title": "Breakout Classes",
+  "content": "DimensionBreakout ClassesVersion: 3.xBreakout ClassesBreakout classes allow you to break an element outside the width confines of its parent. They’re very helpful for making elements wider than their container.\nFor example, here’s an image in a content-width container, but it’s breaking out to the edges of the viewport because .breakout--full has been used.\n\nExample of Breakout Class\nYour options for breakout are:\n\n.breakout--s – Equates to 60vw coverage\n.breakout--m – Equates to 70vw coverage\n.breakout--l – Equates to 80vw coverage\n.breakout--xl – Equates to 90vw coverage\n.breakout--full – Equates to 100vw coverage\n\nNote: Breakout classes other than “full” will not cause content to breakout on devices below 1280px. Rather, they’ll maintain 100% width because there’s no longer anything to break out of. “Full” will always extend edge to edge, though, even on mobile.\nNote: “Full” breakouts can cause a horizontal scrollbar to appear in certain browsers. This is due to the browser misinterpreting the need for a scrollbar on 100vw width elements (because the element goes behind the scrollbar area of the browser, the browser believes it needs to add a horizontal scrollbar. This is most common on Windows devices. If avoiding this issue is important to you, use Content Grid to manage content breakouts instead.Last updated on Jan 7, 2026PreviousHeader HeightNextHeight Classes",
+  "url": "https://docs.automaticcss.com/3.0/dimension/breakout-classes",
+  "category": "dimension",
+  "tags": []
+}

@@ -1,0 +1,9 @@
+{
+  "title": "How to Install ACSS",
+  "content": "SetupHow to Install ACSSVersion: 3.xOn this pageHow to Install ACSSThe entire Automatic.css system is easily installed and configured with the Automatic.css plugin.\n\nDownload the plugin to your computer\nLogin to your Wordpress dashboard\nNavigate to Plugins > Add New\nClick the “Upload” button at the top\nClick the “Choose File” button\nSelect the plugin file on your computer\nClick the button to activate the plugin\n\nOnce the plugin is installed and activated you’ll see a new Automatic.css area in the left admin sidebar in your Wordpress dashboard.\nOpen the License part of the dashboard and put in your license key and you’re ready to start using Automatic.css.\nNote: There may be two keys in your account dashboard. Use the key named “–Automatic.css” – don’t use the bundle key or the key with the name of the license plan you purchased. The one you want is usually second in the list.\nImportant​\nWhile there are a ton of adjustable settings in Automatic and the plugin dashboard may feel overwhelming to some … the framework requires practically no setup to function properly.\nACSS 101.01: Awesomeness Out of The Box - YouTube\nMake sure you watch ACSS 101, our free course, to help you get started.Last updated on Jan 7, 2026PreviousText RecipesNextPro Mode & Classless WorkflowImportant",
+  "url": "https://docs.automaticcss.com/3.0/setup/how-to-install-acss",
+  "category": "setup",
+  "tags": [
+    "important"
+  ]
+}

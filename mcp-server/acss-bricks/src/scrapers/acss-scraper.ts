@@ -11,96 +11,109 @@ interface ScrapedPage {
   tags: string[];
 }
 
-const BASE_URL = 'https://automaticss.com';
+const BASE_URL = 'https://docs.automaticcss.com/3.0';
 const OUTPUT_DIR = join(process.cwd(), 'data', 'acss-scraped');
 
-// Categories to scrape
-const CATEGORIES = {
-  docs: '/docs',
-  tutorials: '/tutorials',
-  tokens: '/design-tokens', // Adjust based on actual URL structure
-};
+// Main sections to scrape from ACSS 3.0 docs
+const SECTIONS = [
+  '/',
+  '/getting-started',
+  '/variables',
+  '/utilities',
+  '/workflow',
+  '/advanced',
+];
 
 async function scrapeACSSWebsite() {
-  console.log('Starting AutomaticCSS website scraper...');
+  console.log('Starting AutomaticCSS 3.0 documentation scraper...');
+  console.log(`Target: ${BASE_URL}\n`);
 
-  // Create output directories
-  mkdirSync(join(OUTPUT_DIR, 'docs'), { recursive: true });
-  mkdirSync(join(OUTPUT_DIR, 'tutorials'), { recursive: true });
-  mkdirSync(join(OUTPUT_DIR, 'tokens'), { recursive: true });
+  // Create output directory
+  mkdirSync(OUTPUT_DIR, { recursive: true });
 
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext();
   const page = await context.newPage();
 
   const scrapedPages: ScrapedPage[] = [];
+  const visitedUrls = new Set<string>();
 
   try {
-    // Scrape each category
-    for (const [category, path] of Object.entries(CATEGORIES)) {
-      console.log(`\nScraping ${category}...`);
-      const categoryUrl = `${BASE_URL}${path}`;
+    // Start from main page and collect all internal links
+    console.log('Collecting documentation pages...');
+    await page.goto(BASE_URL, { waitUntil: 'networkidle', timeout: 60000 });
+
+    // Get all internal documentation links from navigation/sidebar
+    const links = await page.$$eval(
+      'a[href*="/3.0"], nav a, aside a, .sidebar a, .nav a',
+      (elements) =>
+        elements
+          .map((el) => (el as any).href)
+          .filter((href: string) => href.includes('/3.0') && !href.includes('/4.'))
+    );
+
+    // Remove duplicates
+    const uniqueLinks = [...new Set(links)];
+    console.log(`Found ${uniqueLinks.length} documentation pages\n`);
+
+    // Scrape each page
+    for (const link of uniqueLinks) {
+      if (visitedUrls.has(link)) continue;
+      visitedUrls.add(link);
 
       try {
-        await page.goto(categoryUrl, { waitUntil: 'networkidle' });
+        console.log(`  Scraping: ${link}`);
+        await page.goto(link, { waitUntil: 'networkidle', timeout: 30000 });
 
-        // Get all documentation links
-        const links = await page.$$eval('a[href*="/docs"], a[href*="/tutorials"]', (elements) =>
-          elements.map((el) => (el as any).href)
-        );
+        const html = await page.content();
+        const $ = cheerio.load(html);
 
-        console.log(`Found ${links.length} pages in ${category}`);
+        // Extract title
+        const title =
+          $('h1').first().text().trim() ||
+          $('article h1').first().text().trim() ||
+          $('title').text().trim().replace(' | AutomaticCSS', '');
 
-        // Scrape each page
-        for (const link of links) {
-          try {
-            console.log(`  Scraping: ${link}`);
-            await page.goto(link, { waitUntil: 'networkidle' });
+        // Extract main content
+        const content = $('article, .markdown-body, .content, main, .docs-content')
+          .first()
+          .text()
+          .trim();
 
-            const html = await page.content();
-            const $ = cheerio.load(html);
+        // Determine category from URL path
+        const urlPath = new URL(link).pathname;
+        const category = urlPath.split('/')[2] || 'general'; // /3.0/[category]/...
 
-            // Extract content (adjust selectors based on actual site structure)
-            const title = $('h1').first().text().trim() || $('title').text().trim();
-            const content = $('article, .content, main')
-              .first()
-              .text()
-              .trim();
-
-            // Extract tags from meta or content
-            const tags: string[] = [];
-            $('meta[name="keywords"]').each((_, el) => {
-              const keywords = $(el).attr('content');
-              if (keywords) {
-                tags.push(...keywords.split(',').map((k) => k.trim()));
-              }
-            });
-
-            if (title && content) {
-              const scraped: ScrapedPage = {
-                title,
-                content,
-                url: link,
-                category,
-                tags,
-              };
-
-              scrapedPages.push(scraped);
-
-              // Save individual file
-              const filename = link.split('/').pop() || 'index';
-              const filepath = join(OUTPUT_DIR, category, `${filename}.json`);
-              writeFileSync(filepath, JSON.stringify(scraped, null, 2));
-            }
-
-            // Be respectful - wait between requests
-            await page.waitForTimeout(1000);
-          } catch (error) {
-            console.error(`  Error scraping ${link}:`, error);
+        // Extract section headings as tags
+        const tags: string[] = [];
+        $('h2, h3').each((_, el) => {
+          const heading = $(el).text().trim();
+          if (heading && heading.length < 50) {
+            tags.push(heading.toLowerCase().replace(/[^a-z0-9\s-]/g, ''));
           }
+        });
+
+        if (title && content && content.length > 50) {
+          const scraped: ScrapedPage = {
+            title,
+            content,
+            url: link,
+            category,
+            tags: [...new Set(tags)], // Remove duplicate tags
+          };
+
+          scrapedPages.push(scraped);
+
+          // Save individual file
+          const filename = urlPath.split('/').pop() || 'index';
+          const filepath = join(OUTPUT_DIR, `${category}-${filename}.json`);
+          writeFileSync(filepath, JSON.stringify(scraped, null, 2));
         }
+
+        // Be respectful - wait between requests
+        await page.waitForTimeout(1500);
       } catch (error) {
-        console.error(`Error scraping category ${category}:`, error);
+        console.error(`  Error scraping ${link}:`, (error as any).message);
       }
     }
 
