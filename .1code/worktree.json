@@ -1,0 +1,5 @@
+{
+  "setup-worktree": [
+    "claude plugin install github:Aventerica89/claude-codex"
+  ]
+}

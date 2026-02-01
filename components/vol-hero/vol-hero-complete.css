@@ -1,0 +1,429 @@
+/* ============================================================================
+   VOLUNTEER HERO COMPONENT - Complete CSS
+   ============================================================================
+
+   This file contains all CSS for the vol-hero component organized by BEM class.
+   Copy individual sections into Bricks Builder Custom CSS fields.
+
+   Follow Control Panel Pattern:
+   - All variables defined in vol-hero root
+   - Children consume variables, never define
+   - Use ACSS tokens only, no hardcoded values
+
+   ============================================================================ */
+
+
+/* ============================================================================
+   vol-hero (ROOT - Section with Control Panel)
+   ============================================================================ */
+
+%root% {
+  /* ============================================
+     🎛️ SECTION CONTROL PANEL
+     ============================================ */
+
+  /* === SECTION === */
+  --vol-section-bg-dark: var(--base-dark);
+  --vol-section-bg: var(--base);
+  --vol-section-bg-light: var(--base-light);
+  --vol-section-min-height: 600px;
+  --vol-section-stripe-height: 6px;
+
+  /* === GRID === */
+  --vol-grid-columns: 1fr 1fr;
+  --vol-grid-gap: 0;
+
+  /* === CONTENT === */
+  --vol-content-padding-block: var(--section-space-m);
+  --vol-content-padding-inline: var(--space-xl);
+  --vol-content-gap: var(--space-m);
+  --vol-content-indent: var(--space-l);
+  --vol-content-max-width: 500px;
+
+  /* === BADGE === */
+  --vol-badge-bg: var(--primary);
+  --vol-badge-color: var(--white);
+  --vol-badge-padding-block: var(--space-xs);
+  --vol-badge-padding-inline: var(--space-m);
+  --vol-badge-size: var(--text-xs);
+  --vol-badge-weight: 700;
+  --vol-badge-spacing: 0.2em;
+  --vol-badge-gap: var(--space-xs);
+
+  /* === HEADING === */
+  --vol-heading-color: var(--white);
+  --vol-heading-accent: var(--secondary);
+  --vol-heading-size: var(--h1);
+  --vol-heading-weight: 400;
+  --vol-heading-line-height: 1;
+  --vol-heading-font: var(--heading-font-family);
+  --vol-heading-border-width: 6px;
+  --vol-heading-border-color: var(--primary);
+
+  /* === SUBTITLE === */
+  --vol-subtitle-color: var(--neutral-light);
+  --vol-subtitle-size: var(--text-l);
+  --vol-subtitle-font: var(--body-font-family);
+  --vol-subtitle-style: italic;
+  --vol-subtitle-line-height: 1.4;
+
+  /* === TEXT === */
+  --vol-text-color: var(--text-light);
+  --vol-text-size: var(--text-m);
+  --vol-text-line-height: 1.6;
+
+  /* === CTA === */
+  --vol-cta-bg: var(--primary);
+  --vol-cta-color: var(--white);
+  --vol-cta-bg-hover: var(--white);
+  --vol-cta-color-hover: var(--primary-dark);
+  --vol-cta-padding-block: var(--space-s);
+  --vol-cta-padding-inline: var(--space-l);
+  --vol-cta-size: var(--text-s);
+  --vol-cta-weight: 700;
+  --vol-cta-spacing: 0.1em;
+  --vol-cta-gap: var(--space-s);
+
+  /* === MEDIA === */
+  --vol-media-overlay-height: 50%;
+
+  /* === STATS === */
+  --vol-stats-gap: var(--space-xl);
+  --vol-stats-inset: var(--space-l);
+  --vol-stat-number-size: var(--h2);
+  --vol-stat-number-color: var(--white);
+  --vol-stat-number-font: var(--heading-font-family);
+  --vol-stat-label-size: var(--text-xs);
+  --vol-stat-label-color: var(--secondary);
+  --vol-stat-label-spacing: 0.1em;
+
+  /* === TRANSITIONS === */
+  --vol-transition: var(--transition);
+
+  /* ============================================
+     🎨 SECTION STYLES
+     ============================================ */
+  background: linear-gradient(135deg, var(--vol-section-bg-dark) 0%, var(--vol-section-bg) 100%);
+  position: relative;
+  overflow: hidden;
+  min-height: var(--vol-section-min-height);
+}
+
+/* Top stripe */
+%root%::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--vol-section-stripe-height);
+  background: linear-gradient(
+    90deg,
+    var(--primary) 0%,
+    var(--primary) 33%,
+    var(--white) 33%,
+    var(--white) 66%,
+    var(--vol-section-bg-light) 66%
+  );
+  z-index: 10;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  %root% {
+    --vol-transition: 0s;
+  }
+}
+
+
+/* ============================================================================
+   vol-hero__inner (Container)
+   ============================================================================ */
+
+%root% {
+  display: grid;
+  grid-template-columns: var(--vol-grid-columns);
+  gap: var(--vol-grid-gap);
+  align-items: stretch;
+  min-height: var(--vol-section-min-height);
+  max-width: none;
+  padding: 0;
+}
+
+@media (max-width: 1024px) {
+  %root% {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+}
+
+
+/* ============================================================================
+   vol-hero__content
+   ============================================================================ */
+
+%root% {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--vol-content-gap);
+  padding-block: var(--vol-content-padding-block);
+  padding-inline: var(--vol-content-padding-inline);
+  position: relative;
+  z-index: 2;
+}
+
+
+/* ============================================================================
+   vol-hero__badge
+   ============================================================================ */
+
+%root% {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vol-badge-gap);
+  background: var(--vol-badge-bg);
+  color: var(--vol-badge-color);
+  padding: var(--vol-badge-padding-block) var(--vol-badge-padding-inline);
+  font-size: var(--vol-badge-size);
+  font-weight: var(--vol-badge-weight);
+  letter-spacing: var(--vol-badge-spacing);
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+
+/* ============================================================================
+   vol-hero__badge-icon
+   ============================================================================ */
+
+%root% {
+  font-size: 1.125em;
+  line-height: 1;
+}
+
+
+/* ============================================================================
+   vol-hero__badge-text
+   ============================================================================ */
+
+%root% {
+  line-height: 1;
+}
+
+
+/* ============================================================================
+   vol-hero__heading
+   ============================================================================ */
+
+%root% {
+  font-family: var(--vol-heading-font);
+  font-size: var(--vol-heading-size);
+  font-weight: var(--vol-heading-weight);
+  line-height: var(--vol-heading-line-height);
+  color: var(--vol-heading-color);
+  text-transform: uppercase;
+  position: relative;
+  padding-left: var(--vol-content-indent);
+  margin: 0;
+}
+
+%root%::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--vol-heading-border-width);
+  background: var(--vol-heading-border-color);
+}
+
+%root% span {
+  color: var(--vol-heading-accent);
+}
+
+
+/* ============================================================================
+   vol-hero__subtitle
+   ============================================================================ */
+
+%root% {
+  font-family: var(--vol-subtitle-font);
+  font-size: var(--vol-subtitle-size);
+  font-style: var(--vol-subtitle-style);
+  color: var(--vol-subtitle-color);
+  line-height: var(--vol-subtitle-line-height);
+  padding-left: var(--vol-content-indent);
+  max-width: var(--vol-content-max-width);
+  margin: 0;
+}
+
+
+/* ============================================================================
+   vol-hero__text
+   ============================================================================ */
+
+%root% {
+  font-size: var(--vol-text-size);
+  color: var(--vol-text-color);
+  line-height: var(--vol-text-line-height);
+  padding-left: var(--vol-content-indent);
+  max-width: var(--vol-content-max-width);
+  margin: 0;
+}
+
+
+/* ============================================================================
+   vol-hero__cta-wrapper
+   ============================================================================ */
+
+%root% {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+  padding-left: var(--vol-content-indent);
+  margin-top: var(--space-s);
+}
+
+
+/* ============================================================================
+   vol-hero__cta
+   ============================================================================ */
+
+%root% {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vol-cta-gap);
+  padding: var(--vol-cta-padding-block) var(--vol-cta-padding-inline);
+  font-size: var(--vol-cta-size);
+  font-weight: var(--vol-cta-weight);
+  letter-spacing: var(--vol-cta-spacing);
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all var(--vol-transition);
+}
+
+
+/* ============================================================================
+   vol-hero__cta--primary (Modifier)
+   ============================================================================ */
+
+%root% {
+  background: var(--vol-cta-bg);
+  color: var(--vol-cta-color);
+}
+
+%root%:hover {
+  background: var(--vol-cta-bg-hover);
+  color: var(--vol-cta-color-hover);
+  transform: translateX(5px);
+}
+
+
+/* ============================================================================
+   vol-hero__cta--secondary (Modifier)
+   ============================================================================ */
+
+%root% {
+  background: transparent;
+  color: var(--white);
+  border: 2px solid var(--white);
+}
+
+%root%:hover {
+  background: var(--white);
+  color: var(--vol-section-bg-dark);
+}
+
+
+/* ============================================================================
+   vol-hero__media-wrapper
+   ============================================================================ */
+
+%root% {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--vol-section-bg-light) 0%, var(--vol-section-bg-dark) 100%);
+}
+
+%root%::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--vol-media-overlay-height);
+  background: linear-gradient(180deg, transparent 0%, var(--vol-section-bg-dark) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (max-width: 1024px) {
+  %root% {
+    order: -1;
+    min-height: 300px;
+    max-height: 50vh;
+  }
+}
+
+
+/* ============================================================================
+   vol-hero__media
+   ============================================================================ */
+
+%root%,
+%root% img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+
+/* ============================================================================
+   vol-hero__stats
+   ============================================================================ */
+
+%root% {
+  position: absolute;
+  bottom: var(--vol-stats-inset);
+  left: var(--vol-stats-inset);
+  right: var(--vol-stats-inset);
+  display: flex;
+  gap: var(--vol-stats-gap);
+  z-index: 5;
+}
+
+
+/* ============================================================================
+   vol-hero__stat
+   ============================================================================ */
+
+%root% {
+  text-align: center;
+}
+
+
+/* ============================================================================
+   vol-hero__stat-number
+   ============================================================================ */
+
+%root% {
+  font-family: var(--vol-stat-number-font);
+  font-size: var(--vol-stat-number-size);
+  color: var(--vol-stat-number-color);
+  line-height: 1;
+}
+
+
+/* ============================================================================
+   vol-hero__stat-label
+   ============================================================================ */
+
+%root% {
+  font-size: var(--vol-stat-label-size);
+  color: var(--vol-stat-label-color);
+  text-transform: uppercase;
+  letter-spacing: var(--vol-stat-label-spacing);
+}
