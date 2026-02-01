@@ -1,0 +1,49 @@
+{
+  "name": "wp-neptune",
+  "version": "0.1.0",
+  "description": "CSS component library for Bricks Builder using Control Panel Pattern",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.0",
+    "@hookform/resolvers": "^3.3.4",
+    "next": "14.2.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-dropzone": "^14.2.3",
+    "react-hook-form": "^7.51.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.25",
+    "@types/react": "^18.2.64",
+    "@types/react-dom": "^18.2.21",
+    "autoprefixer": "^10.4.18",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "14.2.0",
+    "postcss": "^8.4.35",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5.4.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Aventerica89/wp-neptune.git"
+  },
+  "keywords": [
+    "css",
+    "bricks-builder",
+    "wordpress",
+    "component-library",
+    "bem",
+    "acss",
+    "control-panel-pattern"
+  ],
+  "author": "Aventerica89",
+  "license": "MIT"
+}

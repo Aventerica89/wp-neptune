@@ -47,6 +47,25 @@ tmp/
 temp/
 *.tmp
 
-# Build outputs (if we add build tooling later)
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing
+coverage/
+
+# Next.js
+.next/
+out/
+
+# Build outputs
 dist/
 build/
+*.tsbuildinfo
+
+# Vercel
+.vercel
+
+# TypeScript
+next-env.d.ts
