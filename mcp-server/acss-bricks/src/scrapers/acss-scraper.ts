@@ -46,7 +46,7 @@ async function scrapeACSSWebsite() {
 
         // Get all documentation links
         const links = await page.$$eval('a[href*="/docs"], a[href*="/tutorials"]', (elements) =>
-          elements.map((el) => (el as HTMLAnchorElement).href)
+          elements.map((el) => (el as any).href)
         );
 
         console.log(`Found ${links.length} pages in ${category}`);
