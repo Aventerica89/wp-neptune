@@ -71,9 +71,10 @@ async function setupDatabase() {
         type TEXT,
         description TEXT,
         bem_structure TEXT,
-        css TEXT NOT NULL,
+        css TEXT,
         control_panel_vars TEXT,
         screenshot_url TEXT,
+        source_url TEXT,
         tags TEXT,
         created_at INTEGER DEFAULT (strftime('%s', 'now'))
       )

@@ -136,14 +136,15 @@ async function seedFramesExamples() {
 
     for (const frame of frames) {
       await query(
-        `INSERT INTO component_examples (name, type, description, tags, screenshot_url)
-         VALUES (?, ?, ?, ?, ?)`,
+        `INSERT INTO component_examples (name, type, description, tags, screenshot_url, source_url)
+         VALUES (?, ?, ?, ?, ?, ?)`,
         [
           frame.name,
           'frame',
           frame.description,
           frame.tags ? frame.tags.join(',') : '',
-          frame.preview_image
+          frame.preview_image,
+          frame.url
         ]
       );
 
@@ -156,7 +157,7 @@ async function seedFramesExamples() {
 
     console.log(`   ✓ Seeded ${frames.length} Frames examples\n`);
   } catch (error) {
-    console.log('   ⚠ No Frames found (run frames scraper first)\n');
+    console.log('   ⚠ Error seeding Frames:', error);
   }
 }
 
