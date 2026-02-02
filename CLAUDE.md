@@ -26,6 +26,16 @@ The following claude-codex skills should be used for this project:
 - **frontend-patterns** - CSS architecture and component patterns
 - **continuous-learning** - Extract reusable patterns from new components
 
+## Learned Patterns (READ FIRST)
+
+Before working on layouts, reference these extracted patterns:
+
+| Pattern | File | Key Concept |
+|---------|------|-------------|
+| ACSS Content Grid | `~/.claude/skills/learned/acss-content-grid-breakouts.md` | Full-bleed via `.content--full`, splits via `.grid--auto-2` |
+
+**Critical:** Use ACSS utility classes for layout, not CSS hacks like `width: 100vw`.
+
 ## Control Panel Pattern Rules (CRITICAL)
 
 1. **CSS ONLY**
